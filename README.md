@@ -5,7 +5,7 @@ This project is a Proof of Concept (PoC) demonstrating how an external AI system
 
 The frontend is a web-based simulator. The backend architecture represents an **SAP RAP (RESTful Application Programming Model)** OData V4 service built in SAP BTP (ABAP Cloud).
 
-👉 **[Click here to view the Live Interactive Demo](INSERT_YOUR_GITHUB_PAGES_LINK_HERE)**
+👉 **[Click here to view the Live Interactive Demo](https://farhadabap.github.io/sap-ai-integration-demo/)**
 
 ---
 
