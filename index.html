@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Order Receiver - SAP Integration</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; padding: 20px; color: #333; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #0a6ed1; border-bottom: 2px solid #0a6ed1; padding-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; }
+        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { background-color: #0a6ed1; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; transition: 0.3s; }
+        button:hover { background-color: #0854a0; }
+        button.simulate { background-color: #6c757d; }
+        button.simulate:hover { background-color: #5a6268; }
+        pre { background: #282c34; color: #abb2bf; padding: 15px; border-radius: 5px; overflow-x: auto; font-size: 14px; }
+        #response { margin-top: 20px; padding: 15px; border-radius: 5px; font-weight: bold; display: none; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .status-badge { display: inline-block; padding: 5px 10px; border-radius: 15px; font-size: 12px; color: white; background: #dc3545; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🤖 AI Order Extraction Simulator</h1>
+    <span class="status-badge" id="connection-status">SAP BTP Backend: OFFLINE (Simulated)</span>
+    <p>This tool simulates an AI Agent extracting order data from an email and sending it to an SAP RAP OData service via JSON.</p>
+
+    <div class="grid">
+        <div>
+            <h3>1. AI Extracted Data</h3>
+            <div class="form-group">
+                <label>Order ID</label>
+                <input type="number" id="orderId" value="1001">
+            </div>
+            <div class="form-group">
+                <label>Customer Name</label>
+                <input type="text" id="customer" value="Siemens AG">
+            </div>
+            <div class="form-group">
+                <label>Material</label>
+                <input type="text" id="material" value="AI-Software-License">
+            </div>
+            <div class="form-group">
+                <label>Quantity (Try -5 for Error Test)</label>
+                <input type="number" id="quantity" value="-5">
+            </div>
+            <button class="simulate" onclick="generateJSON()">Generate JSON Payload</button>
+        </div>
+
+        <div>
+            <h3>2. JSON Payload (To SAP)</h3>
+            <pre id="jsonOutput">{}</pre>
+            <button onclick="sendToSAP()">🚀 Send to SAP OData Service</button>
+        </div>
+    </div>
+
+    <div id="response"></div>
+</div>
+
+<script>
+    // Function to generate the JSON display
+    function generateJSON() {
+        const payload = {
+            order_id: parseInt(document.getElementById('orderId').value),
+            customer_name: document.getElementById('customer').value,
+            material: document.getElementById('material').value,
+            quantity: parseInt(document.getElementById('quantity').value),
+            order_status: "NEW"
+        };
+        document.getElementById('jsonOutput').textContent = JSON.stringify(payload, null, 4);
+        document.getElementById('response').style.display = 'none';
+        return payload;
+    }
+
+    // Function to simulate sending to SAP
+    function sendToSAP() {
+        const payload = generateJSON();
+        const responseDiv = document.getElementById('response');
+        
+        responseDiv.style.display = 'block';
+        responseDiv.className = '';
+        responseDiv.innerHTML = "⏳ Sending to SAP RAP Service...";
+
+        // SIMULATION: Checking if quantity is negative to mimic your ABAP Validation
+        setTimeout(() => {
+            if (payload.quantity <= 0) {
+                // This mimics your ABAP RAP Validation Error
+                responseDiv.className = 'error';
+                responseDiv.innerHTML = "❌ 400 Bad Request<br><br><strong>Integration Error:</strong> AI extracted invalid quantity! (Validation failed in ABAP)";
+            } else {
+                // This mimics a successful creation
+                responseDiv.className = 'success';
+                responseDiv.innerHTML = "✅ 201 Created<br><br>Order successfully saved to SAP Database.";
+            }
+        }, 1000); // 1 second delay to look like a network request
+    }
+
+    // Initialize JSON on load
+    generateJSON();
+</script>
+
+</body>
+</html>
